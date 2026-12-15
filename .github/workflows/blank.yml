@@ -27,6 +27,20 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Run tests
+        env:
+          BOT_TOKEN: "123456:TESTTOKEN"
+          ALLOWED_USER_ID: "1"
+        run: pytest -q
+
       # Runs a single command using the runners shell
       - name: Run a one-line script
         run: echo Hello, world!
